@@ -1,0 +1,554 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Walking Routes API",
+    "description": "API для создания и отслеживания прогулочных маршрутов с остановками",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/routes": {
+      "get": {
+        "summary": "Получить список маршрутов",
+        "operationId": "get_routes_routes_get",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            }
+          },
+          {
+            "name": "max_time",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RouteOut"
+                  },
+                  "title": "Response Get Routes Routes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Создать новый маршрут",
+        "operationId": "create_route_routes_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/routes/{route_id}": {
+      "get": {
+        "summary": "Получить маршрут по ID",
+        "operationId": "get_route_routes__route_id__get",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Route Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удалить маршрут",
+        "operationId": "delete_route_routes__route_id__delete",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Route Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/routes/{route_id}/stops": {
+      "post": {
+        "summary": "Добавить остановку в маршрут",
+        "operationId": "add_stop_routes__route_id__stops_post",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Route Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StopCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stops/{stop_id}/toggle": {
+      "patch": {
+        "summary": "Отметить остановку пройденной/непройденной",
+        "operationId": "toggle_stop_stops__stop_id__toggle_patch",
+        "parameters": [
+          {
+            "name": "stop_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Stop Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stops/{stop_id}": {
+      "delete": {
+        "summary": "Удалить остановку и пересчитать порядок",
+        "operationId": "delete_stop_stops__stop_id__delete",
+        "parameters": [
+          {
+            "name": "stop_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Stop Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "RouteCreate": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title",
+            "examples": [
+              "Утренняя прогулка по парку"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "minLength": 1,
+            "title": "City",
+            "examples": [
+              "Москва"
+            ]
+          },
+          "max_duration_min": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Max Duration Min",
+            "examples": [
+              90
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "city",
+          "max_duration_min"
+        ],
+        "title": "RouteCreate"
+      },
+      "RouteOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "max_duration_min": {
+            "type": "integer",
+            "title": "Max Duration Min"
+          },
+          "total_duration_min": {
+            "type": "integer",
+            "title": "Total Duration Min"
+          },
+          "total_distance_km": {
+            "type": "number",
+            "title": "Total Distance Km"
+          },
+          "is_over_limit": {
+            "type": "boolean",
+            "title": "Is Over Limit"
+          },
+          "progress_percent": {
+            "type": "integer",
+            "title": "Progress Percent"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/StopOut"
+            },
+            "type": "array",
+            "title": "Stops"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "city",
+          "max_duration_min",
+          "total_duration_min",
+          "total_distance_km",
+          "is_over_limit",
+          "progress_percent",
+          "stops"
+        ],
+        "title": "RouteOut"
+      },
+      "StopCreate": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title",
+            "examples": [
+              "Лодочная станция"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": "",
+            "examples": [
+              "Сделать фото у воды"
+            ]
+          },
+          "stay_duration_min": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Stay Duration Min",
+            "examples": [
+              20
+            ]
+          },
+          "walk_to_next_min": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Walk To Next Min",
+            "default": 0,
+            "examples": [
+              10
+            ]
+          },
+          "distance_to_next_km": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Distance To Next Km",
+            "default": 0.0,
+            "examples": [
+              0.8
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "stay_duration_min"
+        ],
+        "title": "StopCreate"
+      },
+      "StopOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "route_id": {
+            "type": "integer",
+            "title": "Route Id"
+          },
+          "step_order": {
+            "type": "integer",
+            "title": "Step Order"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "stay_duration_min": {
+            "type": "integer",
+            "title": "Stay Duration Min"
+          },
+          "walk_to_next_min": {
+            "type": "integer",
+            "title": "Walk To Next Min"
+          },
+          "distance_to_next_km": {
+            "type": "number",
+            "title": "Distance To Next Km"
+          },
+          "is_visited": {
+            "type": "boolean",
+            "title": "Is Visited"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "route_id",
+          "step_order",
+          "title",
+          "note",
+          "stay_duration_min",
+          "walk_to_next_min",
+          "distance_to_next_km",
+          "is_visited"
+        ],
+        "title": "StopOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
